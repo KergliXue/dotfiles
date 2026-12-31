@@ -1,0 +1,83 @@
+"$schema" = 'https://starship.rs/config-schema.json'
+
+# ====== 核心布局（关键）======
+format = """
+$username$hostname $battery $directory( $git_branch$git_status)( $nodejs$python$java$rust$package)
+$character
+"""
+
+# ====== 用户 & 主机 ======
+[username]
+show_always = true
+format = "[$user]($style)"
+
+[hostname]
+ssh_only = false
+format = "[@$hostname]($style)"
+
+# ====== 目录 ======
+[directory]
+truncation_length = 3
+truncate_to_repo = true
+style = "blue bold"
+format = " $path "
+
+# ====== 电池 ======
+[battery]
+format = "[$symbol$percentage]($style)"
+
+full_symbol = "󰁹 "
+charging_symbol = "󰂄 "
+discharging_symbol = "󰂃 "
+unknown_symbol = " "
+empty_symbol = "󰂎 "
+
+[[battery.display]]
+threshold = 100
+style = "bold green"
+
+[[battery.display]]
+threshold = 30
+style = "bold red"
+
+# ====== Git ======
+[git_branch]
+symbol = " "
+format = "[$symbol$branch]($style) "
+
+[git_status]
+format = "([$all_status$ahead_behind]($style))"
+
+# ====== 语言（自动检测）======
+
+[nodejs]
+symbol = " "
+format = "[$symbol($version )]($style)"
+
+[python]
+symbol = " "
+format = "[$symbol($version )($virtualenv)]($style)"
+# 有虚拟环境时显示锁图标，无虚拟环境时不显示任何内容
+virtualenv = "󰌠 "
+virtualenv_style = "bold cyan"
+detect_virtualenv = true
+style = "blue"
+
+
+[java]
+symbol = " "
+format = "[$symbol($version )]($style)"
+
+[rust]
+symbol = "󱘗 "
+format = "[$symbol($version )]($style)"
+
+# fallback（比如 package.json / Cargo 等）
+[package]
+symbol = "󰏗 "
+format = "[$symbol$version]($style)"
+
+# ====== prompt 符号 ======
+[character]
+success_symbol = "[❯](bold green)"
+error_symbol = "[❯](bold red)"

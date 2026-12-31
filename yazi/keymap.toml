@@ -1,0 +1,10 @@
+[[mgr.prepend_keymap]]
+on = ["g", "w"]
+run = "cd ~/Documents/Code/"
+desc = "跳转到工作目录"
+
+
+[[mgr.prepend_keymap]]
+on = ["M","s"]
+run = "plugin sshfs -- menu"
+desc = "Open SSHFS options"
